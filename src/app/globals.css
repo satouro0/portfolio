@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0B1220;
+  --color-surface: #111B30;
+  --color-card: #111B30;
+  --color-soft: #1B2742;
+  --color-lilac: #B6C2D6;
+  --color-primary: #FF6B2C;
+  --color-deep: #0E1628;
+  --color-accent: #6B96FF;
+  --color-ink: #F8FAFC;
+  --color-muted: #94A3B8;
+  --color-line: rgba(255, 255, 255, 0.12);
+  --shadow-soft: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+}
+
+:root {
+  --bg: #0B1220;
+  --fg: #F8FAFC;
+  --muted: #94A3B8;
+  --accent: #FF6B2C;
+  --line: rgba(255, 255, 255, 0.09);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  overflow-x: clip;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+@supports not (overflow: clip) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+}
+
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
+.f-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+.f-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee-track {
+  animation: marquee 60s linear infinite;
+  will-change: transform;
+}
+.marquee[data-run="false"] .marquee-track,
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.fade-in {
+  animation: fade-in 0.18s ease-out;
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, -7%, 0) scale(1.12);
+  }
+}
+.a-float {
+  animation: float-y 7s ease-in-out infinite;
+}
+.a-spin {
+  animation: spin-slow 12s linear infinite;
+}
+.a-spin-slow {
+  animation: spin-slow 40s linear infinite;
+}
+.a-drift {
+  animation: drift 18s ease-in-out infinite;
+}
+.vivid[data-run="false"] .a-float,
+.vivid[data-run="false"] .a-spin,
+.vivid[data-run="false"] .a-spin-slow,
+.vivid[data-run="false"] .a-drift {
+  animation-play-state: paused;
+}
+
+.text-grad {
+  background: linear-gradient(100deg, #FF6B2C 0%, #4F7DF0 48%, #1E3A8A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .fade-in,
+  .a-float,
+  .a-spin,
+  .a-spin-slow,
+  .a-drift {
+    animation: none;
+  }
+}
