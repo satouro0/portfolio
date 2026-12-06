@@ -94,7 +94,7 @@ export default function Navbar() {
               aria-hidden
               initial={false}
               animate={{ x: pill.x, width: pill.w, opacity: pill.show ? 1 : 0 }}
-              transition={{ type: "spring", stiffness: 420, damping: 34, mass: 0.7 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="pointer-events-none absolute inset-y-0 left-0 rounded-full border border-white/20 bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_4px_16px_rgba(0,0,0,0.25)] backdrop-blur-md"
             />
             {LINKS.map((l) => {
@@ -116,7 +116,7 @@ export default function Navbar() {
                     onMouseEnter={() => setHovered(l.id)}
                     onFocus={() => setHovered(l.id)}
                     onBlur={() => setHovered(null)}
-                    className={`relative z-10 block rounded-full px-4 py-2 text-[14px] font-medium tracking-wide outline-none transition-[color,transform] duration-200 motion-reduce:transition-none lg:px-5 ${color} ${
+                    className={`relative z-10 block rounded-full px-4 py-2 text-[14px] font-medium tracking-wide outline-none transition-[color,transform] duration-300 motion-reduce:transition-none lg:px-5 ${color} ${
                       isHovered ? "-translate-y-px" : ""
                     }`}
                   >
@@ -173,7 +173,7 @@ export default function Navbar() {
                   href={`#${l.id}`}
                   onClick={() => setOpen(false)}
                   className={`block rounded-2xl px-4 py-3 text-lg font-medium tracking-wide ${
-                    active === l.id ? "bg-[#FF6B2C]/10 text-[#FF6B2C]" : "text-[#F8FAFC]"
+                    active === l.id ? "bg-[#FF6B2C]/10 text-[#FF6B2C]" : "text-[#94A3B8]".replace("#94A3B8", "F8FAFC")
                   }`}
                 >
                   {l.label}
