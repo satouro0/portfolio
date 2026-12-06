@@ -20,6 +20,26 @@ const LINKS = [
   { id: "contact", label: "Contact" },
 ];
 
+// Fine grain used on top of the blur so the glass looks frosted, not just blurred.
+const NOISE =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
+
+function Frost({ rounded }: { rounded: string }) {
+  return (
+    <>
+      <span
+        aria-hidden
+        className={`pointer-events-none absolute inset-0 -z-10 ${rounded} bg-gradient-to-b from-white/[0.14] via-white/[0.04] to-transparent`}
+      />
+      <span
+        aria-hidden
+        className={`pointer-events-none absolute inset-0 -z-10 ${rounded} opacity-[0.08] mix-blend-overlay`}
+        style={{ backgroundImage: NOISE }}
+      />
+    </>
+  );
+}
+
 const GLIDE = { duration: 0.35, ease: [0.4, 0, 0.2, 1] as [number, number, number, number] };
 const SNAP = {
   x: { duration: 0 },
@@ -183,8 +203,9 @@ export default function Navbar() {
       <div className="mx-auto max-w-4xl">
         <nav
           aria-label="Primary"
-          className="flex items-center justify-between gap-3 rounded-full border border-white/[0.14] bg-gradient-to-b from-[#1B2744]/55 to-[#0B1220]/45 py-2.5 pl-5 pr-2.5 shadow-[0_0_30px_-4px_rgba(255,107,44,0.28),0_10px_40px_-8px_rgba(255,107,44,0.28),0_8px_24px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-2xl backdrop-saturate-150 sm:pl-6"
+          className="relative isolate flex items-center justify-between gap-3 rounded-full border border-white/[0.18] bg-[#16213A]/40 py-2.5 pl-5 pr-2.5 shadow-[0_0_30px_-4px_rgba(255,107,44,0.28),0_10px_40px_-8px_rgba(255,107,44,0.28),0_8px_24px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(255,255,255,0.05)] backdrop-blur-3xl backdrop-saturate-[1.8] backdrop-brightness-110 sm:pl-6"
         >
+          <Frost rounded="rounded-full" />
           <a
             href="#top"
             onClick={() => go("top")}
@@ -298,8 +319,9 @@ export default function Navbar() {
               exit={{ opacity: 0, y: -8, scale: 0.97 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               style={{ transformOrigin: "top center" }}
-              className="mt-2 rounded-3xl border border-white/[0.14] bg-gradient-to-b from-[#1B2744]/60 to-[#0B1220]/55 shadow-[0_0_30px_-6px_rgba(255,107,44,0.25),0_8px_24px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.15)] backdrop-blur-2xl backdrop-saturate-150 md:hidden"
+              className="relative isolate mt-2 rounded-3xl border border-white/[0.18] bg-[#16213A]/45 shadow-[0_0_30px_-6px_rgba(255,107,44,0.25),0_8px_24px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.25)] backdrop-blur-3xl backdrop-saturate-[1.8] backdrop-brightness-110 md:hidden"
             >
+              <Frost rounded="rounded-3xl" />
               <m.ul
                 ref={mob.listRef}
                 variants={listVariants}
