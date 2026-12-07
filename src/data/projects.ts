@@ -137,7 +137,7 @@ export const projects: Project[] = [
       { src: "/projects/hindukush-bridge/03.webp", caption: "Internet packages", alt: "Hindukush Bridge internet packages" },
       { src: "/projects/hindukush-bridge/04.webp", caption: "Contact page", alt: "Hindukush Bridge contact page" },
     ],
-    liveUrl: "https://my-first-project-rosy-five.vercel.app/", 
+    liveUrl: "https://final-project-ehsan-o94h.vercel.app", 
   },
 ];
 
