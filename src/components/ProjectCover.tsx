@@ -1,7 +1,21 @@
 import Image from "next/image";
 import type { Project } from "@/data/projects";
 
-export const DEFAULT_ACCENT: [string, string] = ["#FF6B2C", "#4F7DF0"];
+export const DEFAULT_ACCENT: [string, string] = ["#FFFFFF", "#D9D9D9"];
+
+/** Returns a readable text color (near-black or white) for a given hex background. */
+export function readableOn(hex: string): string {
+  const m = hex.replace("#", "").match(/^([0-9a-f]{6})$/i);
+  if (!m) return "#0B0B0B";
+  const n = parseInt(m[1], 16);
+  const lin = (c: number) => {
+    const v = c / 255;
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  };
+  const L = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+  // pick whichever of black/white gives the higher contrast ratio
+  return (L + 0.05) / 0.05 > 1.05 / (L + 0.05) ? "#0B0B0B" : "#FFFFFF";
+}
 
 export default function ProjectCover({
   project,
@@ -41,7 +55,7 @@ export default function ProjectCover({
       aria-hidden
       className={`relative overflow-hidden ${className}`}
       style={{
-        background: `linear-gradient(135deg, color-mix(in srgb, ${a} 20%, #111B30), #111B30 52%, color-mix(in srgb, ${b} 24%, #111B30))`,
+        background: `linear-gradient(135deg, color-mix(in srgb, ${a} 20%, #1A1A1A), #1A1A1A 52%, color-mix(in srgb, ${b} 24%, #1A1A1A))`,
       }}
     >
       <div
@@ -72,7 +86,7 @@ export default function ProjectCover({
         </div>
       </div>
 
-      <span className="f-display absolute bottom-1 right-4 text-[5.5rem] font-extrabold leading-none text-transparent [-webkit-text-stroke:1px_rgba(79,125,240,0.25)] sm:text-[8rem]">
+      <span className="f-display absolute bottom-1 right-4 text-[5.5rem] font-extrabold leading-none text-transparent [-webkit-text-stroke:1px_rgba(217,217,217,0.12)] sm:text-[8rem]">
         {String(index + 1).padStart(2, "0")}
       </span>
     </div>

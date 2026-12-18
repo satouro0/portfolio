@@ -46,9 +46,9 @@ export default function ContactSection() {
 
   return (
     <section id="contact" className="relative overflow-hidden border-t border-white/10 px-5 pb-10 pt-24 sm:px-8 sm:pt-28">
-      <div className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[min(64rem,160vw)] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(255,107,44,0.12),transparent)]" />
+      <div className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[min(64rem,160vw)] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(255,255,255,0.06),transparent)]" />
       <div className="relative mx-auto max-w-[1400px]">
-        <p className="f-mono text-xs text-[#FF6B2C]">05 / contact</p>
+        <p className="f-mono text-xs text-[#FFFFFF]">05 / contact</p>
         <h2 className="f-display mt-4 text-[clamp(2.75rem,9.5vw,9rem)] font-extrabold leading-[0.9] tracking-[-0.035em]">
           <RevealLines lines={["Got an idea?", "Let’s ship it."]} inView />
         </h2>
@@ -60,7 +60,7 @@ export default function ContactSection() {
           <button
             type="button"
             onClick={copy}
-            className="flex w-full items-center justify-center gap-2.5 rounded-full bg-[#FF6B2C] px-7 py-4 text-sm font-semibold text-[#0B1220] transition-opacity hover:opacity-90 sm:w-auto"
+            className="flex w-full items-center justify-center gap-2.5 rounded-full bg-[#FFFFFF] px-7 py-4 text-sm font-semibold text-[#0B0B0B] transition-opacity hover:opacity-90 sm:w-auto"
           >
             {copied ? <Check size={16} /> : <Copy size={16} />}
             {copied ? "Copied" : "Copy email"}
@@ -69,17 +69,17 @@ export default function ContactSection() {
 
         <ul className="mt-20 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/[0.07] sm:grid-cols-2 lg:grid-cols-4">
           {profile.socials.map((s) => (
-            <li key={s.label} className="min-w-0 bg-[#08080A]">
+            <li key={s.label} className="min-w-0 bg-[#0B0B0B]">
               <a
                 href={s.href}
                 onClick={(e) => openSocial(e, s)}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex items-center justify-between gap-4 p-6 transition-colors duration-300 hover:bg-[#FF6B2C]/10 hover:text-[#FF6B2C] focus-visible:bg-[#FF6B2C]/10 focus-visible:text-[#FF6B2C] focus-visible:outline-none"
+                className="group flex items-center justify-between gap-4 p-6 transition-colors duration-300 hover:bg-[#FFFFFF]/10 hover:text-[#FFFFFF] focus-visible:bg-[#FFFFFF]/10 focus-visible:text-[#FFFFFF] focus-visible:outline-none"
               >
                 <span className="min-w-0">
                   <span className="f-display block text-xl font-bold">{s.label}</span>
-                  <span className="f-mono block truncate text-[11px] text-[#94A3B8] transition-colors duration-300 group-hover:text-[#FF6B2C]/80">{s.handle}</span>
+                  <span className="f-mono block truncate text-[11px] text-[#A6A6A6] transition-colors duration-300 group-hover:text-[#FFFFFF]/80">{s.handle}</span>
                 </span>
                 <ArrowUpRight size={20} className="shrink-0 transition-transform duration-300 group-hover:rotate-45" />
               </a>
@@ -87,14 +87,14 @@ export default function ContactSection() {
           ))}
         </ul>
 
-        <footer className="f-mono mt-20 flex flex-wrap justify-between gap-3 border-t border-white/10 pt-6 text-[11px] text-[#94A3B8]">
+        <footer className="f-mono mt-20 flex flex-wrap justify-between gap-3 border-t border-white/10 pt-6 text-[11px] text-[#A6A6A6]">
           <span>
             © 2027 {profile.name}
           </span>
           <span>
             {profile.city}, {profile.country} · {profile.timezone}
           </span>
-          <a href="#top" className="transition-colors hover:text-[#FF6B2C]">
+          <a href="#top" className="transition-colors hover:text-[#FFFFFF]">
             Back to top ↑
           </a>
         </footer>
@@ -108,7 +108,7 @@ export default function ContactSection() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.3, ease: EASE }}
-              className="f-mono flex items-center gap-2 rounded-full border border-[#FF6B2C]/50 bg-[#0B1220]/95 px-5 py-3 text-xs text-[#FF6B2C]"
+              className="f-mono flex items-center gap-2 rounded-full border border-[#FFFFFF]/50 bg-[#0B0B0B]/95 px-5 py-3 text-xs text-[#FFFFFF]"
             >
               <Check size={14} /> Email copied to clipboard
             </m.div>

@@ -61,14 +61,14 @@ function Portrait() {
     <div className="mx-auto w-[min(78vw,380px)]">
       <div onPointerMove={onMove} onPointerLeave={onLeave} className="relative aspect-[3/4]" style={{ perspective: 1100 }}>
         <m.div className="relative h-full w-full" style={{ rotateX, rotateY }}>
-          <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-[28px] border border-[#FF6B2C]/40" />
+          <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-[28px] border border-[#FFFFFF]/40" />
           <div className="absolute inset-0 -translate-x-2 -translate-y-2 rounded-[28px] border border-white/10" />
 
           <m.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease: EASE }}
-            className="absolute inset-0 overflow-hidden rounded-[28px] border border-white/15 bg-[#0E1628] shadow-[0_0_70px_-12px_rgba(255,107,44,0.4)]"
+            className="absolute inset-0 overflow-hidden rounded-[28px] border border-white/15 bg-[#1A1A1A] shadow-[0_0_70px_-12px_rgba(255,255,255,0.2)]"
           >
             <AnimatePresence initial={false}>
               <m.div
@@ -90,8 +90,8 @@ function Portrait() {
                 />
               </m.div>
             </AnimatePresence>
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0B1220]/80 to-transparent" />
-            <span className="f-mono absolute bottom-3 left-4 text-[10px] text-[#F8FAFC]/80">
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0B0B0B]/80 to-transparent" />
+            <span className="f-mono absolute bottom-3 left-4 text-[10px] text-[#FFFFFF]/80">
               FIG. 0{active + 1} / {profile.city.toUpperCase()}
             </span>
           </m.div>
@@ -99,9 +99,9 @@ function Portrait() {
           {CHIPS.map((c) => (
             <span
               key={c.label}
-              className={`f-mono absolute ${c.pos} rounded-full border border-white/15 bg-[#0B1220]/85 px-3 py-1.5 text-[11px] text-[#F8FAFC]`}
+              className={`f-mono absolute ${c.pos} rounded-full border border-white/15 bg-[#0B0B0B]/85 px-3 py-1.5 text-[11px] text-[#FFFFFF]`}
             >
-              <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#FF6B2C]" />
+              <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#FFFFFF]" />
               {c.label}
             </span>
           ))}
@@ -117,7 +117,7 @@ function Portrait() {
             aria-label={`Show photo ${i + 1} of ${heroPhotos.length}`}
             aria-pressed={active === i}
             className={`relative h-14 w-11 overflow-hidden rounded-lg border transition-opacity duration-200 ${
-              active === i ? "border-[#FF6B2C]" : "border-white/15 opacity-60 hover:opacity-100"
+              active === i ? "border-[#FFFFFF]" : "border-white/15 opacity-60 hover:opacity-100"
             }`}
           >
             <Image src={p.src} alt="" fill sizes="44px" className="object-cover object-top" style={{ objectPosition: p.heroPos }} />
@@ -134,7 +134,7 @@ export default function Hero() {
   return (
     <section id="top" className="relative flex min-h-[100svh] items-center overflow-hidden px-5 pb-20 pt-28 sm:px-8 sm:pt-32">
       <div className="grid-bg pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_65%_40%,#000,transparent_70%)]" />
-      <div className="pointer-events-none absolute -right-40 top-10 h-[36rem] w-[36rem] bg-[radial-gradient(closest-side,rgba(255,107,44,0.2),transparent)]" />
+      <div className="pointer-events-none absolute -right-40 top-10 h-[36rem] w-[36rem] bg-[radial-gradient(closest-side,rgba(255,255,255,0.1),transparent)]" />
 
       <div className="relative mx-auto grid w-full max-w-[1400px] items-center gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="min-w-0 lg:col-span-7">
@@ -142,12 +142,12 @@ export default function Hero() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
-            className="f-mono inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-[#FF6B2C]/25 bg-white/[0.03] px-3 py-2 text-[11px] text-[#94A3B8] shadow-[0_0_20px_-6px_rgba(255,107,44,0.5)]"
+            className="f-mono inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-[#FFFFFF]/25 bg-white/[0.03] px-3 py-2 text-[11px] text-[#A6A6A6] shadow-[0_0_20px_-6px_rgba(255,255,255,0.25)]"
           >
-            <span className="h-2 w-2 rounded-full bg-[#FF6B2C]" />
-            <span className="text-[#F8FAFC]">~/{profile.city.toLowerCase()}</span>
+            <span className="h-2 w-2 rounded-full bg-[#FFFFFF]" />
+            <span className="text-[#FFFFFF]">~/{profile.city.toLowerCase()}</span>
             <span>$ status --available</span>
-            <span className="text-[#FF6B2C]">{time}</span>
+            <span className="text-[#FFFFFF]">{time}</span>
             <span>{profile.timezone}</span>
           </m.div>
 
@@ -159,7 +159,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4, ease: EASE }}
-            className="mt-7 max-w-lg text-base leading-relaxed text-[#B6C2D6] sm:mt-8 sm:text-lg"
+            className="mt-7 max-w-lg text-base leading-relaxed text-[#D9D9D9] sm:mt-8 sm:text-lg"
           >
             I&apos;m {profile.name}, a {profile.age}-year-old {profile.role.toLowerCase()} working with Python, Django
             and Next.js, with front-end web dev as my happy place. I turn coffee, curiosity and a few thousand lines of
@@ -174,16 +174,16 @@ export default function Hero() {
           >
             <a
               href="#projects"
-              className="group flex items-center gap-2.5 rounded-full bg-[#FF6B2C] py-3.5 pl-6 pr-4 text-[14px] font-semibold text-[#0B1220] sm:gap-3 sm:py-4 sm:pl-7 sm:pr-5 sm:text-[15px]"
+              className="group flex items-center gap-2.5 rounded-full bg-[#FFFFFF] py-3.5 pl-6 pr-4 text-[14px] font-semibold text-[#0B0B0B] sm:gap-3 sm:py-4 sm:pl-7 sm:pr-5 sm:text-[15px]"
             >
               View projects
-              <span className="grid h-7 w-7 place-items-center rounded-full bg-[#0B1220] text-[#FF6B2C] transition-transform duration-300 group-hover:translate-y-0.5">
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-[#0B0B0B] text-[#FFFFFF] transition-transform duration-300 group-hover:translate-y-0.5">
                 <ArrowDown size={15} />
               </span>
             </a>
             <a
               href="#contact"
-              className="block rounded-full border border-white/15 px-6 py-3.5 text-[14px] text-[#F8FAFC] transition-colors hover:border-[#FF6B2C] hover:text-[#FF6B2C] sm:px-7 sm:py-4 sm:text-[15px]"
+              className="block rounded-full border border-white/15 px-6 py-3.5 text-[14px] text-[#FFFFFF] transition-colors hover:border-[#FFFFFF] hover:text-[#FFFFFF] sm:px-7 sm:py-4 sm:text-[15px]"
             >
               Get in touch
             </a>

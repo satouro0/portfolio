@@ -6,7 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "@/data/projects";
 import { reveal } from "@/lib/motion";
 import { RevealLines } from "./RevealText";
-import ProjectCover, { DEFAULT_ACCENT } from "./ProjectCover";
+import ProjectCover, { DEFAULT_ACCENT, readableOn } from "./ProjectCover";
 import ProjectDrawer from "./ProjectDrawer";
 import { Txt } from "./Txt";
 
@@ -63,7 +63,7 @@ function ProjectRow({ project, index, onOpen }: { project: Project; index: numbe
             <span className="rounded-full border border-line px-3 py-1">{project.category}</span>
             {project.year && <span className="rounded-full border border-line px-3 py-1 text-muted">{project.year}</span>}
             {project.status && (
-              <span className="rounded-full bg-primary px-3 py-1 font-medium text-white">{project.status}</span>
+              <span className="rounded-full bg-primary px-3 py-1 font-medium text-bg">{project.status}</span>
             )}
           </div>
 
@@ -93,7 +93,10 @@ function ProjectRow({ project, index, onOpen }: { project: Project; index: numbe
         <div className="flex flex-wrap items-center justify-between gap-4">
           <span className="f-mono inline-flex items-center gap-3 text-sm text-ink">
             View project details
-            <span className="relative grid h-11 w-11 place-items-center rounded-full border border-primary/25 transition-all duration-300 group-hover:rotate-45 group-hover:border-transparent group-hover:text-white">
+            <span
+              style={{ "--on": readableOn(a) } as React.CSSProperties}
+              className="relative grid h-11 w-11 place-items-center rounded-full border border-primary/25 transition-all duration-300 group-hover:rotate-45 group-hover:border-transparent group-hover:text-[color:var(--on)]"
+            >
               <span
                 aria-hidden
                 className="absolute inset-0 rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -109,7 +112,7 @@ function ProjectRow({ project, index, onOpen }: { project: Project; index: numbe
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Visit the ${project.title} website (opens in a new tab)`}
-              className="relative z-30 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="relative z-30 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-bg transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               Visit website <ArrowUpRight size={16} />
             </a>
@@ -150,7 +153,7 @@ export default function ProjectsSection() {
                 aria-selected={filter === c}
                 onClick={() => setFilter(c)}
                 className={`f-mono rounded-full px-4 py-2 text-xs transition-colors ${
-                  filter === c ? "bg-primary text-white" : "text-muted hover:text-ink"
+                  filter === c ? "bg-primary text-bg" : "text-muted hover:text-ink"
                 }`}
               >
                 {c}

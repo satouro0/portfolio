@@ -203,15 +203,15 @@ export default function Navbar() {
       <div className="mx-auto max-w-4xl">
         <nav
           aria-label="Primary"
-          className="relative isolate flex items-center justify-between gap-3 rounded-full border border-white/[0.18] bg-[#16213A]/40 py-2.5 pl-5 pr-2.5 shadow-[0_0_30px_-4px_rgba(255,107,44,0.28),0_10px_40px_-8px_rgba(255,107,44,0.28),0_8px_24px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(255,255,255,0.05)] backdrop-blur-3xl backdrop-saturate-[1.8] backdrop-brightness-110 sm:pl-6"
+          className="relative isolate flex items-center justify-between gap-3 rounded-full border border-white/[0.18] bg-[#1A1A1A]/40 py-2.5 pl-5 pr-2.5 shadow-[0_0_30px_-4px_rgba(255,255,255,0.14),0_10px_40px_-8px_rgba(255,255,255,0.14),0_8px_24px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(255,255,255,0.05)] backdrop-blur-3xl backdrop-saturate-[1.8] backdrop-brightness-110 sm:pl-6"
         >
           <Frost rounded="rounded-full" />
           <a
             href="#top"
             onClick={() => go("top")}
-            className="flex min-w-0 items-center gap-2 text-[14px] font-medium tracking-wide text-[#F8FAFC]"
+            className="flex min-w-0 items-center gap-2 text-[14px] font-medium tracking-wide text-[#FFFFFF]"
           >
-            <span className="h-2 w-2 shrink-0 rounded-full bg-[#FF6B2C] shadow-[0_0_10px_2px_rgba(255,107,44,0.8)]" />
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[#FFFFFF] shadow-[0_0_10px_2px_rgba(255,255,255,0.4)]" />
             <span className="max-w-[34vw] truncate sm:max-w-none">{profile.handle}</span>
           </a>
 
@@ -232,11 +232,11 @@ export default function Navbar() {
               const isHovered = hovered === l.id;
               const color = hovered
                 ? isHovered
-                  ? "text-[#F8FAFC]"
-                  : "text-[#94A3B8]"
+                  ? "text-[#FFFFFF]"
+                  : "text-[#A6A6A6]"
                 : active === l.id
-                  ? "text-[#FF6B2C]"
-                  : "text-[#94A3B8]";
+                  ? "text-[#FFFFFF]"
+                  : "text-[#A6A6A6]";
               return (
                 <li key={l.id}>
                   <a
@@ -263,7 +263,7 @@ export default function Navbar() {
             <a
               href="#contact"
               onClick={() => go("contact")}
-              className="group relative inline-flex h-10 items-center justify-center overflow-hidden whitespace-nowrap rounded-full bg-gradient-to-r from-[#FF6B2C] to-[#FF8A4C] px-4 text-[14px] font-semibold tracking-wide text-[#0B1220] shadow-[0_0_22px_rgba(255,107,44,0.5),0_6px_22px_-4px_rgba(255,107,44,0.75),inset_0_1px_0_rgba(255,255,255,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_34px_rgba(255,107,44,0.75),0_10px_28px_-4px_rgba(255,107,44,0.85),inset_0_1px_0_rgba(255,255,255,0.4)] focus-visible:-translate-y-0.5 active:translate-y-0 active:scale-95 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:px-5"
+              className="group relative inline-flex h-10 items-center justify-center overflow-hidden whitespace-nowrap rounded-full bg-gradient-to-r from-[#FFFFFF] to-[#D9D9D9] px-4 text-[14px] font-semibold tracking-wide text-[#0B0B0B] shadow-[0_0_22px_rgba(255,255,255,0.25),0_6px_22px_-4px_rgba(255,255,255,0.38),inset_0_1px_0_rgba(255,255,255,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_34px_rgba(255,255,255,0.38),0_10px_28px_-4px_rgba(255,255,255,0.42),inset_0_1px_0_rgba(255,255,255,0.4)] focus-visible:-translate-y-0.5 active:translate-y-0 active:scale-95 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:px-5"
             >
               {/* light sweep */}
               <span
@@ -290,7 +290,7 @@ export default function Navbar() {
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/[0.14] bg-white/[0.06] text-[#F8FAFC] backdrop-blur-md transition-[background-color,transform] duration-200 hover:bg-white/[0.12] active:scale-90 md:hidden"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/[0.14] bg-white/[0.06] text-[#FFFFFF] backdrop-blur-md transition-[background-color,transform] duration-200 hover:bg-white/[0.12] active:scale-90 md:hidden"
             >
               <AnimatePresence mode="wait" initial={false}>
                 <m.span
@@ -319,7 +319,7 @@ export default function Navbar() {
               exit={{ opacity: 0, y: -8, scale: 0.97 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               style={{ transformOrigin: "top center" }}
-              className="relative isolate mt-2 rounded-3xl border border-white/[0.18] bg-[#16213A]/45 shadow-[0_0_30px_-6px_rgba(255,107,44,0.25),0_8px_24px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.25)] backdrop-blur-3xl backdrop-saturate-[1.8] backdrop-brightness-110 md:hidden"
+              className="relative isolate mt-2 rounded-3xl border border-white/[0.18] bg-[#1A1A1A]/45 shadow-[0_0_30px_-6px_rgba(255,255,255,0.12),0_8px_24px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.25)] backdrop-blur-3xl backdrop-saturate-[1.8] backdrop-brightness-110 md:hidden"
             >
               <Frost rounded="rounded-3xl" />
               <m.ul
@@ -358,7 +358,7 @@ export default function Navbar() {
                         onFocus={() => setMHovered(l.id)}
                         onBlur={() => setMHovered(null)}
                         className={`relative z-10 flex items-center justify-between rounded-2xl px-4 py-3.5 text-[17px] font-medium tracking-wide outline-none transition-colors duration-200 ${
-                          lit ? "text-[#F8FAFC]" : "text-[#94A3B8]"
+                          lit ? "text-[#FFFFFF]" : "text-[#A6A6A6]"
                         }`}
                       >
                         {l.label}
@@ -367,7 +367,7 @@ export default function Navbar() {
                             aria-hidden
                             initial={{ scale: 0 }}
                             animate={{ scale: 1 }}
-                            className="h-1.5 w-1.5 rounded-full bg-[#FF6B2C] shadow-[0_0_10px_2px_rgba(255,107,44,0.8)]"
+                            className="h-1.5 w-1.5 rounded-full bg-[#FFFFFF] shadow-[0_0_10px_2px_rgba(255,255,255,0.4)]"
                           />
                         )}
                       </a>

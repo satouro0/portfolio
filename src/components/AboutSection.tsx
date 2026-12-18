@@ -18,14 +18,14 @@ export default function AboutSection() {
       <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="min-w-0 lg:col-span-5">
           <div className="lg:sticky lg:top-28">
-            <p className="f-mono text-xs text-[#FF6B2C]">03 / about</p>
+            <p className="f-mono text-xs text-[#FFFFFF]">03 / about</p>
             <h2 className="f-display mt-4 text-[clamp(2.4rem,5.4vw,4.8rem)] font-extrabold leading-[0.95] tracking-tight">
               <RevealLines lines={["Fifteen,", "from Herat,", "shipping code."]} inView />
             </h2>
             <m.dl {...reveal} className="mt-10 border-t border-white/10">
               {facts.map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-6 border-b border-white/10 py-3.5">
-                  <dt className="f-mono shrink-0 text-xs text-[#94A3B8]">{k}</dt>
+                  <dt className="f-mono shrink-0 text-xs text-[#A6A6A6]">{k}</dt>
                   <dd className="min-w-0 text-right text-sm">{v}</dd>
                 </div>
               ))}
@@ -41,7 +41,7 @@ export default function AboutSection() {
             {profile.bio}
           </m.p>
 
-          <h3 className="f-mono mt-16 text-xs text-[#94A3B8] sm:mt-20">How I structure Django + Next.js apps</h3>
+          <h3 className="f-mono mt-16 text-xs text-[#A6A6A6] sm:mt-20">How I structure Django + Next.js apps</h3>
           <ol className="mt-6 border-t border-white/10">
             {buildNotes.map((n, i) => (
               <m.li
@@ -50,9 +50,9 @@ export default function AboutSection() {
                 viewport={{ once: true, margin: "-40px" }}
                 className="grid grid-cols-[40px_minmax(0,1fr)] gap-x-4 gap-y-2 border-b border-white/10 py-6 sm:grid-cols-[64px_220px_minmax(0,1fr)] sm:py-7"
               >
-                <span className="f-mono pt-1 text-xs text-[#FF6B2C]">{String(i + 1).padStart(2, "0")}</span>
+                <span className="f-mono pt-1 text-xs text-[#FFFFFF]">{String(i + 1).padStart(2, "0")}</span>
                 <h4 className="f-display text-xl font-bold">{n.title}</h4>
-                <p className="col-span-2 leading-relaxed text-[#B6C2D6] sm:col-span-1">{n.text}</p>
+                <p className="col-span-2 leading-relaxed text-[#D9D9D9] sm:col-span-1">{n.text}</p>
               </m.li>
             ))}
           </ol>

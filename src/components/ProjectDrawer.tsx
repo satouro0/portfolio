@@ -6,7 +6,7 @@ import { m } from "framer-motion";
 import { ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { EASE, reveal } from "@/lib/motion";
-import ProjectCover, { DEFAULT_ACCENT } from "./ProjectCover";
+import ProjectCover, { DEFAULT_ACCENT, readableOn } from "./ProjectCover";
 import { Txt } from "./Txt";
 
 function SectionTitle({ n, children }: { n: string; children: string }) {
@@ -72,7 +72,7 @@ function GalleryPlaceholder({ project, i, a, b, small = false }: { project: Proj
       aria-hidden
       className="relative h-full w-full overflow-hidden"
       style={{
-        background: `linear-gradient(135deg, color-mix(in srgb, ${a} 18%, #111B30), #111B30 55%, color-mix(in srgb, ${b} 22%, #111B30))`,
+        background: `linear-gradient(135deg, color-mix(in srgb, ${a} 18%, #1A1A1A), #1A1A1A 55%, color-mix(in srgb, ${b} 22%, #1A1A1A))`,
       }}
     >
       <div className="absolute inset-[10%] rounded-lg border border-line bg-bg/70" />
@@ -243,7 +243,7 @@ export default function ProjectDrawer({ project, index, onClose }: { project: Pr
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-4 text-[13px] font-semibold text-white transition-opacity hover:opacity-90"
+                  className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-4 text-[13px] font-semibold text-bg transition-opacity hover:opacity-90"
                 >
                   Visit website <ArrowUpRight size={15} />
                 </a>
@@ -284,7 +284,7 @@ export default function ProjectDrawer({ project, index, onClose }: { project: Pr
               <div className="f-mono flex flex-wrap items-center gap-2 text-[11px]">
                 <span className="rounded-full border border-line px-3 py-1">{project.category}</span>
                 {project.year && <span className="rounded-full border border-line px-3 py-1 text-muted">{project.year}</span>}
-                {project.status && <span className="rounded-full bg-primary px-3 py-1 font-medium text-white">{project.status}</span>}
+                {project.status && <span className="rounded-full bg-primary px-3 py-1 font-medium text-bg">{project.status}</span>}
               </div>
               <h3 className="f-display mt-5 text-4xl font-extrabold leading-[1] tracking-tight sm:text-6xl">{project.title}</h3>
               <div className="mt-5 h-[3px] w-20 rounded-full" style={{ background: `linear-gradient(90deg, ${a}, ${b})` }} />
@@ -369,7 +369,7 @@ export default function ProjectDrawer({ project, index, onClose }: { project: Pr
                   <ul className="mt-6 space-y-3">
                     {project.contributions.map((c, i) => (
                       <li key={i} className="flex gap-3 leading-relaxed text-ink/70">
-                        <span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full text-white" style={{ background: a }}>
+                        <span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full" style={{ background: a, color: readableOn(a) }}>
                           <Check size={12} strokeWidth={3} />
                         </span>
                         <Txt>{c}</Txt>
@@ -432,7 +432,7 @@ export default function ProjectDrawer({ project, index, onClose }: { project: Pr
                     href={l.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                    className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-bg transition-opacity hover:opacity-90"
                   >
                     {l.label} <ArrowUpRight size={16} />
                   </a>

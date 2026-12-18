@@ -1,25 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #0B1220;
-  --color-surface: #111B30;
-  --color-card: #111B30;
-  --color-soft: #1B2742;
-  --color-lilac: #B6C2D6;
-  --color-primary: #FF6B2C;
-  --color-deep: #0E1628;
-  --color-accent: #6B96FF;
-  --color-ink: #F8FAFC;
-  --color-muted: #94A3B8;
+  --color-bg: #0B0B0B;
+  --color-surface: #1A1A1A;
+  --color-card: #1A1A1A;
+  --color-soft: #1A1A1A;
+  --color-lilac: #D9D9D9;
+  --color-primary: #FFFFFF;
+  --color-deep: #1A1A1A;
+  --color-accent: #D9D9D9;
+  --color-ink: #FFFFFF;
+  --color-muted: #A6A6A6;
   --color-line: rgba(255, 255, 255, 0.12);
   --shadow-soft: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
 }
 
 :root {
-  --bg: #0B1220;
-  --fg: #F8FAFC;
-  --muted: #94A3B8;
-  --accent: #FF6B2C;
+  --bg: #0B0B0B;
+  --fg: #FFFFFF;
+  --muted: #A6A6A6;
+  --accent: #FFFFFF;
   --line: rgba(255, 255, 255, 0.09);
 }
 
@@ -134,7 +134,7 @@ section[id] {
 }
 
 .text-grad {
-  background: linear-gradient(100deg, #FF6B2C 0%, #4F7DF0 48%, #1E3A8A 100%);
+  background: linear-gradient(100deg, #FFFFFF 0%, #D9D9D9 48%, #6B6B6B 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
