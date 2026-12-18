@@ -43,6 +43,8 @@ const TAKEAWAYS = [
 ];
 
 const glass = "border border-white/15 bg-white/[0.06] md:bg-white/[0.05] md:backdrop-blur-xl";
+// floating labels that sit on top of the white score-report image need a solid dark backing
+const chip = "border border-white/25 bg-[#0B0B0B]/90 backdrop-blur-md shadow-[0_8px_24px_-6px_rgba(0,0,0,0.6)]";
 
 function Ring({ value, color }: { value: number; color: string }) {
   return (
@@ -95,8 +97,16 @@ function PortraitComposition({ sectionRef, onOpen }: { sectionRef: React.RefObje
 
         <m.div style={{ y: yFront, rotate: tilt }} className="absolute inset-0">
           <div className="relative h-full w-full overflow-hidden rounded-[28px] p-[3px] shadow-[0_0_0_0_rgba(255,255,255,0)] transition-shadow duration-700 group-hover:shadow-[0_0_80px_-8px_rgba(255,255,255,0.3)]">
-            <div
+            <m.div
+              initial="hidden"
+              whileInView="shown"
+              viewport={{ once: true, margin: "-60px" }}
+              className="relative h-full w-full"
+            >
+            <m.div
               aria-hidden
+              variants={{ hidden: { opacity: 0 }, shown: { opacity: 1 } }}
+              transition={{ duration: 0.6, ease: EASE }}
               className="a-spin absolute left-1/2 top-1/2 aspect-square w-[185%] -translate-x-1/2 -translate-y-1/2"
               style={{
                 background: "conic-gradient(from 0deg, #FFFFFF, #D9D9D9, #6B6B6B, #D9D9D9, #FFFFFF)",
@@ -104,9 +114,10 @@ function PortraitComposition({ sectionRef, onOpen }: { sectionRef: React.RefObje
               }}
             />
             <m.div
-              initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
-              whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
-              viewport={{ once: true, margin: "-60px" }}
+              variants={{
+                hidden: { clipPath: "inset(100% 0% 0% 0%)" },
+                shown: { clipPath: "inset(0% 0% 0% 0%)" },
+              }}
               transition={{ duration: 1.1, ease: EASE }}
               className="relative h-full w-full overflow-hidden rounded-[25px] bg-[#1A1A1A]"
             >
@@ -116,30 +127,29 @@ function PortraitComposition({ sectionRef, onOpen }: { sectionRef: React.RefObje
               <m.span
                 aria-hidden
                 className="pointer-events-none absolute inset-x-0 h-28 bg-gradient-to-b from-transparent via-[#FFFFFF]/30 to-transparent"
-                initial={{ top: "-25%" }}
-                whileInView={{ top: "115%" }}
-                viewport={{ once: true, margin: "-60px" }}
+                variants={{ hidden: { top: "-25%" }, shown: { top: "115%" } }}
                 transition={{ duration: 1.8, delay: 0.9, ease: EASE }}
               />
+            </m.div>
             </m.div>
           </div>
         </m.div>
 
         <m.div style={{ y: yFront }} className="pointer-events-none absolute inset-0">
           <div className="a-float absolute -left-3 top-[20%] sm:-left-8" style={{ animationDelay: "0s" }}>
-            <span className={`f-mono flex items-center gap-2 rounded-full ${glass} px-3.5 py-2 text-[11px] text-[#FFFFFF]`}>
+            <span className={`f-mono flex items-center gap-2 rounded-full ${chip} px-3.5 py-2 text-[11px] text-[#FFFFFF]`}>
               <span className="h-1.5 w-1.5 rounded-full bg-[#FFFFFF]" />
               {toefl.test}
             </span>
           </div>
           <div className="a-float absolute -right-3 top-[52%] sm:-right-8" style={{ animationDelay: "-2.4s" }}>
-            <span className={`f-display flex items-center gap-2 rounded-2xl ${glass} px-4 py-2.5 text-sm font-bold text-[#FFFFFF]`}>
+            <span className={`f-display flex items-center gap-2 rounded-2xl ${chip} px-4 py-2.5 text-sm font-bold text-[#FFFFFF]`}>
               <span className="text-grad text-xl">{toefl.overall.cefr}</span>
               <span className="f-mono text-[10px] font-normal text-[#D9D9D9]">CEFR</span>
             </span>
           </div>
           <div className="a-float absolute -left-2 bottom-[8%] sm:-left-6" style={{ animationDelay: "-4.6s" }}>
-            <span className={`f-mono flex items-center gap-2 rounded-full ${glass} px-3.5 py-2 text-[11px] text-[#FFFFFF]`}>
+            <span className={`f-mono flex items-center gap-2 rounded-full ${chip} px-3.5 py-2 text-[11px] text-[#FFFFFF]`}>
               <span className="h-1.5 w-1.5 rounded-full bg-[#D9D9D9]" />
               Listening {toefl.sections.find((s) => s.label === "Listening")?.score.toFixed(1)}
             </span>
